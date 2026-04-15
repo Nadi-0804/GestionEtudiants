@@ -1,3 +1,42 @@
-public class FichierUtils {
+import java.io.*;
+import java.util.*;
 
-}
+    public class FichierUtils {
+
+        public static List<Etudiant> lireCSV(String fichier) {
+            List<Etudiant> etudiants = new ArrayList<>();
+
+            try (BufferedReader br = new BufferedReader(new FileReader(fichier))) {
+                String ligne;
+
+                while ((ligne = br.readLine()) != null) {
+                    String[] parties = ligne.split(",");
+                    String nom = parties[0];
+
+                    List<Double> notes = new ArrayList<>();
+                    for (int i = 1; i < parties.length; i++) {
+                        notes.add(Double.parseDouble(parties[i]));
+                    }
+
+                    etudiants.add(new Etudiant(nom, notes));
+                }
+
+            } catch (Exception e) {
+                System.out.println("Erreur lecture fichier");
+            }
+
+            return etudiants;
+        }
+
+        public static void sauvegarderResultats(String fichier, List<Etudiant> etudiants) {
+            try (BufferedWriter bw = new BufferedWriter(new FileWriter(fichier))) {
+                for (Etudiant e : etudiants) {
+                    bw.write(e.getNom() + "," + e.calculerMoyenne());
+                    bw.newLine();
+                }
+            } catch (Exception e) {
+                System.out.println("Erreur écriture fichier");
+            }
+        }
+    }
+
