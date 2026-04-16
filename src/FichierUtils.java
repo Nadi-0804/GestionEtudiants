@@ -9,6 +9,8 @@ import java.util.*;
             try (BufferedReader br = new BufferedReader(new FileReader(fichier))) {
                 String ligne;
 
+                br.readLine(); //  ICI tu ajoutes ça (ignore les labels)
+
                 while ((ligne = br.readLine()) != null) {
                     String[] parties = ligne.split(",");
                     String nom = parties[0];
@@ -21,8 +23,9 @@ import java.util.*;
                     etudiants.add(new Etudiant(nom, notes));
                 }
 
-            } catch (Exception e) {
-                System.out.println("Erreur lecture fichier");
+            } catch (IOException e) {
+                System.out.println("Erreur: " + e.getMessage());
+
             }
 
             return etudiants;
