@@ -16,8 +16,8 @@ Développer une application Java permettant de gérer les notes des étudiants �
 
 ## Organisation
 Chaque membre travaille dans son propre dossier :
-- TonPrenom/
-- PrenomCollegue/
+- Nadia/
+- Aminata/
 
 ## Technologies
 - Java
