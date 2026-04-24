@@ -20,24 +20,28 @@ import java.util.*;
                         notes.add(Double.parseDouble(parties[i]));
                     }
 
-                    etudiants.add(new Etudiant(nom, notes));
+                    etudiants.add(new Etudiant(nom, notes));  // Création de l'objet Etudiant // puis ajout dans la liste
                 }
 
             } catch (IOException e) {
+                // Gestion des erreurs de lecture
                 System.out.println("Erreur: " + e.getMessage());
 
             }
 
-            return etudiants;
+            return etudiants; // Retour de la liste complète des étudiants
         }
-
+        // Méthode permettant de sauvegarder les résultats
+        // dans un nouveau fichier CSV
         public static void sauvegarderResultats(String fichier, List<Etudiant> etudiants) {
+            // Ouverture du fichier en mode écriture
             try (BufferedWriter bw = new BufferedWriter(new FileWriter(fichier))) {
                 for (Etudiant e : etudiants) {
                     bw.write(e.getNom() + "," + e.calculerMoyenne());
                     bw.newLine();
                 }
             } catch (Exception e) {
+                // Gestion des erreurs d'écriture
                 System.out.println("Erreur écriture fichier");
             }
         }
