@@ -11,11 +11,11 @@ import java.util.*;
 
                 br.readLine(); //  ICI tu ajoutes ça (ignore les labels)
 
-                while ((ligne = br.readLine()) != null) {
+                while ((ligne = br.readLine()) != null) {  //Lit chaque ligne tant qu’on n’arrive pas à la fin.
                     String[] parties = ligne.split(",");
                     String nom = parties[0];
 
-                    List<Double> notes = new ArrayList<>();
+                    List<Double> notes = new ArrayList<>(); //Crée une liste vide pour les notes.
                     for (int i = 1; i < parties.length; i++) {
                         notes.add(Double.parseDouble(parties[i]));
                     }
